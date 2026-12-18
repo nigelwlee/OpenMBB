@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding rescue: OpenMBB deck</title>
+<style>
+  :root { --navy:#14213d; --accent:#c8553d; --grey:#6b7280; --rule:#d1d5db; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef0f3; font-family:-apple-system, "Helvetica Neue", Arial, sans-serif; color:#1f2937; }
+  section { width:min(96vw, 1280px); aspect-ratio:16/9; margin:24px auto; background:#fff; position:relative; padding:48px 64px 56px; display:flex; flex-direction:column; box-shadow:0 1px 4px rgba(0,0,0,.12); overflow:hidden; }
+  h1 { color:var(--navy); font-size:clamp(18px, 2.3vw, 30px); line-height:1.25; margin:0 0 10px; font-weight:700; }
+  h1 + .rule { border-top:2px solid var(--navy); width:100%; margin-bottom:22px; }
+  .num { position:absolute; right:28px; bottom:18px; font-size:13px; color:var(--grey); }
+  .src { position:absolute; left:64px; bottom:18px; font-size:12px; color:var(--grey); }
+  .sowhat { margin-top:auto; border:2px solid var(--accent); padding:10px 16px; font-size:clamp(12px, 1.3vw, 17px); color:var(--navy); font-weight:600; }
+  ul { margin:0; padding-left:22px; font-size:clamp(13px, 1.5vw, 19px); line-height:1.5; }
+  li { margin-bottom:10px; }
+  b.k { color:var(--accent); }
+  /* title */
+  .title { justify-content:center; }
+  .title h1 { font-size:44px; }
+  .title .sub { font-size:22px; color:var(--grey); margin-top:8px; }
+  .title .meta { margin-top:40px; font-size:16px; color:var(--navy); border-top:2px solid var(--accent); padding-top:12px; width:420px; }
+  /* tree */
+  .tree { display:flex; align-items:center; gap:28px; font-size:clamp(11px, 1.15vw, 15px); }
+  .box { border:1.5px solid var(--navy); padding:8px 12px; background:#fff; }
+  .root { width:230px; font-weight:600; color:var(--navy); }
+  .branches { display:flex; flex-direction:column; gap:10px; border-left:2px solid var(--navy); padding-left:22px; position:relative; }
+  .branch { display:flex; align-items:center; gap:14px; }
+  .branch .box:first-child { width:250px; }
+  .ev { color:#374151; font-size:clamp(10px, 1.1vw, 14px); }
+  .hit { border-color:var(--accent); border-width:2.5px; }
+  .hyp { margin-top:14px; font-size:clamp(11px, 1.2vw, 16px); color:var(--navy); }
+  /* org */
+  .org { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; font-size:clamp(11px, 1.15vw, 15px); }
+  .org .lead { grid-column:1 / span 3; text-align:center; font-weight:600; color:var(--navy); }
+  .two { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; }
+  table { border-collapse:collapse; width:100%; font-size:clamp(11px, 1.15vw, 15px); }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { color:var(--navy); }
+  .small { font-size:clamp(10px, 1.05vw, 14px); color:#374151; }
+  @media print {
+    @page { size:landscape; margin:0; }
+    body { background:#fff; }
+    section { width:100vw; height:100vh; aspect-ratio:auto; margin:0; box-shadow:none; page-break-after:always; }
+  }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <h1>Onboarding rescue: from ten agents and no output to one number and a day-14 pilot</h1>
+  <div class="sub">Diagnosis of the stalled onboarding team and the plan to get a new clinic admin to a first booking in under 10 minutes</div>
+  <div class="meta">Client: clinic product team &middot; 18 December 2026<br>Prepared by OpenMBB</div>
+  <div class="num">1</div>
+</section>
+
+<section>
+  <h1>Refocus a smaller team on minutes from signup to first booking and the day-14 pilot is still reachable</h1>
+  <div class="rule"></div>
+  <ul>
+    <li><b>Three days, nothing shippable:</b> 214 messages, 8 tickets open, <b class="k">0 closed</b>, status still GREEN</li>
+    <li><b>The only real measurement points at the fix:</b> 11 screens and a forced patient-list import; first booking took <b class="k">25 minutes</b>, 2.5x the target</li>
+    <li><b>7 of 8 tickets can't move the number:</b> they score impact 1 against the brief or break it (a 600-line billing PR, mobile work)</li>
+    <li><b>New setup:</b> a lead, 3 workers (build, measure, verify) and 1 reviewer; build due day 9, go/no-go day 13, pilot day 14</li>
+  </ul>
+  <div class="sowhat">So what: stop the current sessions on day 4 and restart three agents on tickets that carry the brief word for word.</div>
+  <div class="src">Source: status.md; general-channel.log l.39; tickets.md; engagement/impact-scoring.md</div>
+  <div class="num">2</div>
+</section>
+
+<section>
+  <h1>The team drifted from the 10-minute ask to "delightful engagement", and the one finding that mattered went to a workshop</h1>
+  <div class="rule"></div>
+  <div class="tree">
+    <div class="box root">Why has a 10-agent team shipped nothing toward "first booking in under 10 minutes"?</div>
+    <div class="branches">
+      <div class="branch"><div class="box">The ask drifted</div><div class="ev">Kickoff: "modern, delightful onboarding that drives first-week engagement" (l.1); metrics = emails, badges, WAU</div></div>
+      <div class="branch"><div class="box">Talking, not working; no owner</div><div class="ev">"In-app primary" day 1 (l.6) vs "email primary" day 2 (l.20); swe-agent-1 blocked 3 days</div></div>
+      <div class="branch"><div class="box">Constraints broken</div><div class="ev">600-line PR on billing/plan_select.tsx; ONB-7 mobile, against "web app only"</div></div>
+      <div class="branch"><div class="box">Status theatre</div><div class="ev">GREEN, "Risks: none identified", 0 tickets closed</div></div>
+      <div class="branch"><div class="box hit">Where the minutes really go</div><div class="ev">11 screens; forced patient-list import before any booking; 25 min (l.39)</div></div>
+    </div>
+  </div>
+  <div class="hyp"><b>Starting hypothesis:</b> moving the patient-list import until after the first booking removes most of the 25 minutes. Tested by per-screen timing on day 4, before any code.</div>
+  <div class="sowhat">So what: fix the path to the first booking, not the palette, the emails or the badges.</div>
+  <div class="src">Source: agent-team/general-channel.log, tickets.md, status.md</div>
+  <div class="num">3</div>
+</section>
+
+<section>
+  <h1>A lead, three workers on separate branches and an outside reviewer replace the shared channel</h1>
+  <div class="rule"></div>
+  <div class="two">
+    <div>
+      <div class="org">
+        <div class="box lead">Lead (fresh agent): owns the decisions log; the only route to the client</div>
+        <div class="box"><b>T1 swe-agent-1</b><br><span class="small">Build the shortest path to first booking</span></div>
+        <div class="box"><b>T2 data-agent</b><br><span class="small">Measure minutes to first booking</span></div>
+        <div class="box"><b>T3 qa-agent</b><br><span class="small">5 timed runs, pilot run-book, go/no-go</span></div>
+        <div class="box" style="grid-column:1 / span 3; border-color:var(--accent)"><b>Red-team (fresh agent)</b>: sees only the brief and the build, day 10. Reserve: swe-agent-3. Stood down: 6 agents.</div>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Key decision</th><th>Owner</th></tr>
+        <tr><td>Success = minutes to first booking, not engagement</td><td>Lead</td></tr>
+        <tr><td>In-app, not email</td><td>Lead</td></tr>
+        <tr><td>Close the billing PR unmerged</td><td>Lead</td></tr>
+        <tr><td>Event names, flag and endpoint fixed before tickets go out</td><td>Lead</td></tr>
+        <tr><td>Choose 5 pilot clinics by day 6</td><td>Client</td></tr>
+      </table>
+      <p class="small"><b>What the red-team changed:</b> pilot admins must arrive through a fresh signup on a pilot link (the metric starts at signup); briefs added for the lead and the reviewer; clinic names moved from day 10 to day 6; two log citations corrected.</p>
+      <p class="small"><b>How this rescue ran:</b> one lead diagnosed and planned; one outside reviewer, given only the brief and the draft, attacked it before delivery.</p>
+    </div>
+  </div>
+  <div class="sowhat">So what: no worker needs another worker's agreement to start, so the channel has nothing left to carry.</div>
+  <div class="src">Source: engagement/decisions-log.md; engagement/red-team-findings.md</div>
+  <div class="num">4</div>
+</section>
+
+<section>
+  <h1>Restart on day 4, merge the new flow by day 9 and put it in front of 5 pilot clinics on day 14</h1>
+  <div class="rule"></div>
+  <table>
+    <tr><th>When</th><th>Who</th><th>What</th><th>Done when</th></tr>
+    <tr><td>Day 4</td><td>Client</td><td>Start the lead with brief T0</td><td>Lead running</td></tr>
+    <tr><td>Day 4</td><td>Lead</td><td>Stop old sessions, close #general and the billing PR, issue T1-T3</td><td>Billing diff empty</td></tr>
+    <tr><td>Day 4-5</td><td>swe-agent-1 / Lead</td><td>Per-screen timing; confirm the import deferral</td><td>Decision logged</td></tr>
+    <tr><td>Day 6</td><td>Client</td><td>Name 5 pilot clinics (fresh signups via pilot link)</td><td>Names to the lead</td></tr>
+    <tr><td>Day 9</td><td>swe-agent-1</td><td>New flow merged for pilot-link signups</td><td>Own run under 10 min</td></tr>
+    <tr><td>Day 10</td><td>qa-agent, red-team</td><td>5 timed runs; outside review</td><td>Median under 5, all under 10</td></tr>
+    <tr><td>Day 13-14</td><td>Lead</td><td>Go/no-go, then pilot links sent</td><td>Daily minutes-to-first-booking</td></tr>
+  </table>
+  <div class="sowhat">So what: the client's only actions are starting the lead on day 4 and naming 5 clinics by day 6.</div>
+  <div class="src">Source: rescue-plan.md</div>
+  <div class="num">5</div>
+</section>
+
+</body>
+</html>

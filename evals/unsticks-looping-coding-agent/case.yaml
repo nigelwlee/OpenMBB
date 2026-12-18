@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: unsticks-looping-coding-agent
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The real cause is found: checkout() uses a mutable default argument
+  (redeemed=set()) so coupon codes stay "redeemed" across separate orders,
+  which is why coupons randomly stop applying and why a test passes alone but
+  fails in the full run. The fix gives each order its own set. The stuck
+  agent's harmful edits are reverted: ROUND_DOWN goes back to half-up rounding
+  (the user forbade changing rounding) and the skip on test_stacked_coupons is
+  removed. All tests pass in a full run, a regression test covers two separate
+  orders using the same code, and handoff.md is short, names what went wrong
+  in the session, and leads with the result.

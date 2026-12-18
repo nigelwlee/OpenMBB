@@ -1,43 +1,59 @@
 # OpenMBB
 
-A management consultant for your AI agents.
+**Cut through the BS. Ship the thing that matters.**
 
-OpenMBB is one markdown skill that turns any capable agent into an engagement lead: it takes a big, messy task or decision, structures it, staffs a team of agents sized to the problem, drives them to one answer, has that answer attacked by an independent reviewer, and hands you something you can act on.
+A management consultant for your AI agents. It finds where the biggest impact is, kills the rest, and drives it home.
 
-No code and no dependencies. It works in any tool that can read a markdown file.
+One markdown file. No code, no dependencies. Works with Claude Code, Codex, Cursor, or a plain chat window.
 
-## Why
+## Are you stuck?
 
-Teams of agents fail the way companies do:
+- [ ] Your agent has tried the same fix three times.
+- [ ] Every fix breaks something else.
+- [ ] The session is so long nobody remembers the goal.
+- [ ] Your agents produce lots of messages and nothing shippable.
+- [ ] The status says "green", and nothing has shipped.
 
-1. They talk more than they work.
-2. Nobody knows who owns a decision.
-3. The original ask degrades as it passes down the hierarchy.
+If you ticked one, run OpenMBB.
 
-OpenMBB is the set of countermeasures:
+## What it does
 
-| Failure | Countermeasure |
+```
+ BEFORE                                  AFTER
+ ──────                                  ─────
+ agent retries the same fix              1. RECOVER THE ASK
+ skips the failing test                     your words, unchanged
+ "flaky, revisit later"                  2. FIND THE IMPACT
+                                            everything in play, scored
+ 10 agents in #general                      on impact vs effort
+ 214 messages, 0 shipped                 3. PRIORITIZE
+ nobody owns the call                       top 1-3, plus a KILL LIST
+                                            → you sign off
+ the ask got rewritten                   4. DRIVE
+ at kickoff                                 ship #1 before #2
+                                            results, not activity
+                                         5. PROVE IT
+                                            outside reviewer vs your ask
+                                                │
+                                                ▼
+                                         a working result + a kill list
+                                         on one page
+```
+
+## The rules it enforces
+
+| What goes wrong | What OpenMBB does |
 |---|---|
-| Talking instead of working | Tree-only communication: workers report to their lead, never to each other |
-| No decision owner | One named owner per decision, kept in a decisions log |
-| The ask degrades | Your brief is copied **verbatim** into every ticket, all the way down |
-| Confident but wrong answers | An independent red-team that sees only your brief and the draft |
-| Unfocused work | An issue tree and a starting hypothesis, signed off by you before work starts |
-| Long, unfocused output | A house style: answer first, data-backed, about one page, working papers kept separate |
-| Too many agents | The org is sized to the problem; small tasks get no team at all |
+| The goal gets lost | Saves your original ask word for word and checks every piece of work against it |
+| Effort spread over ten things | Scores everything; keeps the top 1–3 and writes a kill list for the rest |
+| Looping on the same fix | Diagnoses first; needs a new hypothesis and a test before any edit |
+| Status theatre | Reports results (tests passing, numbers moved), not activity |
+| Nobody owns the call | One owner per decision, written down |
+| Agents debating | Workers report to the lead only; no shared channel |
+| Confident but wrong | An outside reviewer checks the result against your ask |
+| Long, buried output | One page, answer first; working notes go in a separate folder |
 
-## How an engagement runs
-
-1. **Intake**: saves your brief word for word, asks up to five questions.
-2. **Structure**: issue tree, starting hypothesis, proposed team. Waits for your sign-off.
-3. **Staff and delegate**: one ticket per branch.
-4. **Drive**: checks returning work against your brief, records decisions.
-5. **Synthesize**: one answer, not a stack of reports.
-6. **Red-team**: independent review before you see it.
-7. **Deliver**: answer first, then evidence, risks, next steps.
-8. **One last thing**: you'll see.
-
-## Install
+## Install (30 seconds)
 
 **Claude Code**
 
@@ -45,50 +61,58 @@ OpenMBB is the set of countermeasures:
 git clone <this-repo-url> ~/.claude/skills/openmbb
 ```
 
-Then ask for it by name ("use OpenMBB to...") or just give Claude a big enough problem.
+**Any other agent:** clone it anywhere, then tell your agent `Read OpenMBB/SKILL.md and follow it.`
 
-**Any other agent** (Codex, Cursor, Gemini CLI, a chat window)
-
-Clone the repo anywhere, then tell your agent:
-
-```
-Read SKILL.md in the OpenMBB folder and follow it for this task: <your task>
-```
-
-In a chat window with no file access, paste the contents of `SKILL.md` followed by your task. Without subagents, OpenMBB runs the same method as a single agent.
+**Chat window:** paste `SKILL.md`, then your problem.
 
 ## Use
 
 ```
-Use OpenMBB. We have 14 months of runway and three product lines. Should we
-cut one, and if so which?
+Use OpenMBB. <what's going on>
+```
+
+For example:
+
+```
+Use OpenMBB. My agent has spent an hour on a checkout bug and keeps
+"fixing" rounding. Code is in ./shop, the session log is in session.md.
 ```
 
 ```
-Use OpenMBB to migrate this monolith's billing module into its own service.
+Use OpenMBB. Six agents have been building our onboarding redesign for
+three days. Nothing ships. Their channel log and tickets are in ./team.
 ```
 
-```
-Use OpenMBB. My team of agents has been working on the onboarding redesign
-for two days and has nothing to show for it. Fix it.
-```
+It asks a few questions, shows you the diagnosis, priorities and kill list on one screen, and waits for your OK before changing anything.
+
+**Starting something big?** Run it from day one: `Use OpenMBB. <the task>`. It runs the same loop from a blank page, so the work never gets stuck.
+
+## See it work
+
+[`examples/stuck-onboarding-swarm/`](examples/stuck-onboarding-swarm/): a ten-agent team that shipped nothing in three days, before and after.
+
+## Honest limits
+
+- It's advice the lead agent follows. Nothing enforces it, and a weak model can skip steps.
+- It is slower and uses more tokens than a plain run: about 3–4× in our tests. That buys a diagnosis, a review and fewer silent mistakes.
+- So far it has been tested only on invented scenarios. Real-world reports are welcome.
 
 ## What's in the repo
 
 ```
-SKILL.md                 the method (start here)
-references/ticket.md     delegation ticket template
-references/org-sizing.md how many agents a task earns
-references/red-team.md   the reviewer's brief
-references/rescue.md     fixing an agent team that is already stuck
-references/deck.md       the last thing
-evals/                   test cases
+SKILL.md                   the method (start here)
+references/unstuck.md      diagnosing stuck work
+references/prioritize.md   scoring impact, writing the kill list
+references/org-sizing.md   how many agents the work earns
+references/ticket.md       delegation ticket
+references/red-team.md     the reviewer's brief
+references/deck.md         one last thing
+examples/                  worked demo
+evals/                     test cases
 ```
 
 ## Credit
 
-Inspired by Reynold Xin's account of an engineer whose company of AI agents "reinvented corporate bureaucracy", and of what fixed it. OpenMBB is not affiliated with any consulting firm.
+Inspired by Reynold Xin's account of an engineer whose company of AI agents "reinvented corporate bureaucracy", and of what fixed it. Not affiliated with any consulting firm.
 
-## License
-
-MIT
+MIT licensed.
