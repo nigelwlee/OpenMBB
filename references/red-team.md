@@ -30,6 +30,11 @@ Check, in this order:
 6. Are there errors of fact, arithmetic or logic? For a build: does it run,
    and does it do what the brief says?
 7. Could the client act on this tomorrow? If not, what is in the way?
+8. Is it short enough? Can the client find the answer and their next actions
+   on the first screen? List anything that should be cut or moved out:
+   process notes, repeated material, findings that don't support the answer.
+9. Recompute the key numbers. Do they hold, and do they match wherever they
+   appear?
 
 Return a list of findings, most serious first. For each: what is wrong,
 where, and what would fix it. Mark each as "must fix" or "worth fixing".

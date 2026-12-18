@@ -23,6 +23,7 @@ OpenMBB is the set of countermeasures:
 | The ask degrades | Your brief is copied **verbatim** into every ticket, all the way down |
 | Confident but wrong answers | An independent red-team that sees only your brief and the draft |
 | Unfocused work | An issue tree and a starting hypothesis, signed off by you before work starts |
+| Long, unfocused output | A house style: answer first, data-backed, about one page, working papers kept separate |
 | Too many agents | The org is sized to the problem; small tasks get no team at all |
 
 ## How an engagement runs

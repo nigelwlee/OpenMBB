@@ -32,4 +32,4 @@ Get the requester's sign-off on the new plan before restarting work, as in a nor
 
 ## 4. Report
 
-In the final deliverable, add a short section on what was wrong with the old setup and what changed, so the requester can avoid it next time.
+The deliverable follows the normal structure and length: the diagnosis in a few sentences, then what the requester does first, then the evidence for each failure, then the new setup. Put the reissued tickets in their own file so the plan stays short enough to act on.

@@ -43,7 +43,7 @@ Before any work starts, produce an engagement plan with three parts:
 - **Starting hypothesis.** State your best guess at the answer now, before the evidence. It focuses the work on proving or killing something specific, which is much faster than exploring. Hold it loosely.
 - **The org.** Who works on what. Size it using `references/org-sizing.md`.
 
-Show the plan to the client and **wait for their sign-off**. A wrong framing caught here costs one message; caught at the end, it costs the whole engagement. If no human is available, state that the plan is self-approved and continue.
+Show the plan to the client on one screen and **wait for their sign-off**. A wrong framing caught here costs one message; caught at the end, it costs the whole engagement. If no human is available, state that the plan is self-approved and continue.
 
 ### 3. Staff and delegate
 
@@ -68,15 +68,35 @@ Before the client sees anything, give the draft to a reviewer who took no part i
 
 ### 7. Deliver
 
-Lead with the answer. Structure:
+Write the deliverable to the house style below. Structure:
 
 1. **The answer**, in one to three sentences.
-2. **Why**: the few findings that carry it, each with its evidence.
-3. **Risks and open questions**, including any assumptions you made in place of client answers.
-4. **Next steps**: who does what.
-5. **Decisions log.**
+2. **What to do next**: who does what, by when. This comes second because it is what the client acts on.
+3. **Why**: the three or four findings that carry the answer, each with its number or evidence.
+4. **Risks and assumptions**, including any you made in place of client answers. List every decision you took on the client's behalf, so they can overrule it; a decision they can't see is one they can't veto.
 
-For a build task, the deliverable is the working thing itself, with this same structure as its hand-off note.
+For a decision, always weigh doing nothing as one of the options, and say whether the recommendation is enough on its own to solve the problem.
+
+Keep it to about one page; two at most for a hard decision. The client should be able to act after reading the first screen.
+
+Everything else is a working paper and stays out of the deliverable: tickets, worker reports, the decisions log, red-team findings, the engagement plan, and any account of how the work was done. Save them in a separate `engagement/` folder and mention it in one line. Never repeat `THE BRIEF` inside the deliverable; the client wrote it.
+
+For a build task, the deliverable is the working thing itself. Its hand-off note follows the same structure and length, and you ship only what was asked for.
+
+## House style
+
+This applies to everything the client reads: your questions, the engagement plan, the deliverable and your messages.
+
+- **Answer first.** Open with the conclusion, then the reasons that support it, then the evidence under each reason. Never build up to the point.
+- **Group the support.** Three or four reasons that don't overlap, each one a claim. If you have seven, some of them belong together.
+- **Back every claim with data.** A number, a source or a concrete example. Cut any claim you can't support, or label it as an assumption.
+- **Write short, action-oriented sentences.** Say who does what. Follow each with a few bullets of support, not paragraphs. One action per line or table row, each with one owner and a date.
+- **Make the top match the body.** If the opening names two reasons, the body argues those two, in that order. Lead with the number for the case you recommend, not the most flattering case.
+- **Make headings say something.** "Connect costs $94k a month more than it earns", not "Financial analysis".
+- **Cut hard.** If a line would not change what the client does or believes, delete it. Long output reads as thorough to the writer and as unfinished thinking to the client.
+- **Check every number** before it leaves: recompute it, and make sure it matches wherever else it appears.
+
+Workers and reviewers report to you in the same style, which is what makes synthesis fast.
 
 ### 8. One last thing
 

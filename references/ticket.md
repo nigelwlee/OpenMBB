@@ -41,7 +41,7 @@ need something from them, ask your lead>
 
 ## What to hand back
 
-Ask every worker to return its result in this shape, so synthesis is fast:
+Ask every worker to return its result in this shape, answer first and under a page, so synthesis is fast:
 
 1. The answer to its question, in one or two sentences.
 2. The evidence, with sources or file paths.
