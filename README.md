@@ -106,6 +106,7 @@ references/prioritize.md   scoring impact, writing the kill list
 references/org-sizing.md   how many agents the work earns
 references/ticket.md       delegation ticket
 references/red-team.md     the reviewer's brief
+references/synthesis.md    the closing message and its voice
 references/deck.md         one last thing
 examples/                  worked demo
 evals/                     test cases

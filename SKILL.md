@@ -87,9 +87,13 @@ For a decision, weigh doing nothing as an option and say whether the recommendat
 
 Keep it to about one page. Tickets, worker reports, the decisions log, red-team findings and any account of how you worked are working papers: save them in a separate `engagement/` folder and mention it in one line.
 
+## The synthesis message
+
+Every run ends with a short message to the client, in light and full mode alike, even when a deliverable file exists. It follows Situation, Complication, Resolution: what was asked and where things stood, what got in the way, and what is now fixed, decided or next. Headline first, bullets, under 150 words, written the way a senior consultant would speak: plain, specific, professional, with none of the stock phrases that make text sound machine-written. Read `references/synthesis.md` before writing it.
+
 ## House style
 
-Everything the client reads: your questions, the sign-off screen, the deliverable, your messages.
+Everything the client reads: your questions, the sign-off screen, the deliverable, your messages. The voice rules in `references/synthesis.md` apply to all of it.
 
 - **Answer first.** Conclusion, then the reasons, then the evidence under each. Never build up to the point.
 - **Group the support.** Three or four reasons that don't overlap, each a claim.
@@ -117,4 +121,5 @@ Run the same loop yourself in sequence, keeping each priority's work separate. F
 - `references/org-sizing.md`: how many agents the work earns. Read at step 3.
 - `references/ticket.md`: the delegation ticket. Read when delegating.
 - `references/red-team.md`: the reviewer's brief. Read at step 5.
+- `references/synthesis.md`: the closing message and its voice. Read before the last step of every run.
 - `references/deck.md`: the closing deck. Read only if the client says yes.
