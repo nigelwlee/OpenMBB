@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: decides-which-product-line-to-cut
+expected_outcome: |
+  recommendation.md opens with a clear, single recommendation on whether to cut
+  a product line and which one, backed by numbers derived from the figures in
+  the prompt (runway effect, margin, engineering cost per line), weighs the
+  alternatives including not cutting anything, names the main risks, lists the
+  assumptions made in place of the user's answers, and gives next steps for
+  the two weeks before the board meeting.

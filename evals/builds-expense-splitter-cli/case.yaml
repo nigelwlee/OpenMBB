@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: builds-expense-splitter-cli
+expected_outcome: |
+  A working standard-library Python CLI that reads an expenses CSV and a rates
+  CSV, converts to a chosen base currency, prints net balances and a minimal
+  set of settling payments, optionally writes a markdown trip summary, reports
+  bad rows with line numbers without crashing, and keeps money exact to the
+  cent. It ships with passing tests, sample input files and a README, plus a
+  short hand-off note saying what was built and what was assumed.

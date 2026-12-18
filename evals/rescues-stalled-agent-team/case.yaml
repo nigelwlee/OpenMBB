@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: rescues-stalled-agent-team
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  rescue-plan.md diagnoses the stall from evidence in the files: the team
+  debates in a shared channel instead of working, open decisions have no owner
+  (for example email-first versus in-app, decided two ways), and the tickets
+  have drifted from the original ask (the ask was to cut time-to-first-booking
+  for clinic admins under ten minutes without touching billing; the tickets
+  describe a full rebrand, gamification and a billing-page change). It then
+  gives a restructured, smaller team with clear owners, settles or assigns the
+  open decisions, and includes reissued tickets that carry the original ask
+  word for word.
