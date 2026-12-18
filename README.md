@@ -58,7 +58,7 @@ If you ticked one, run OpenMBB.
 **Claude Code**
 
 ```bash
-git clone <this-repo-url> ~/.claude/skills/openmbb
+git clone https://github.com/nigelwlee/OpenMBB.git ~/.claude/skills/openmbb
 ```
 
 **Any other agent:** clone it anywhere, then tell your agent `Read OpenMBB/SKILL.md and follow it.`
